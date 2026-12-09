@@ -110,7 +110,7 @@ export const PRODUCTS: ProductItem[] = [
       { pl: "Orkiestracja: Celery / Redis + Evidence Locker + Human-in-the-loop", en: "Orchestration: Celery / Redis + Evidence Locker + Human-in-the-loop approvals", de: "Orchestrierung: Celery / Redis + Evidence Locker + Freigabeschleife" },
       { pl: "Wdrożenie: AWS / Azure / GCP lub On-Premise dla banków i fintechów z umową DPA", en: "Hosting: AWS / Azure / GCP or On-Premises for banking with custom DPA", de: "Hosting: AWS / Azure / GCP oder On-Premise für Banken inkl. ADV" }
     ],
-    pricingiers: [
+    pricingTiers: [
       {
         id: "enterprise-perpetual",
         name: "Enterprise Perpetual (IP Transfer)",
