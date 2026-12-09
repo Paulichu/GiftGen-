@@ -9,6 +9,7 @@ export interface Database {
   listings: Listing[];
 }
 
+// Połączenie pochodzi z Neon (POSTGRES_URL, pulowane).
 const USE_POSTGRES = Boolean(process.env.POSTGRES_URL);
 const WORKSPACE_ID = 1;
 
