@@ -22,8 +22,8 @@ export interface ProductItem {
   title: string;
   category: "bci" | "compliance" | "ai_agents" | "saas" | "crm";
   badge: TriText;
-  priceEur: number;
-  priceUsd: number;
+  priceEur?: number;
+  priceUsd?: number;
   period?: "one-time" | "month" | "year";
   tagline: TriText;
   description: TriText;
@@ -88,9 +88,8 @@ export const PRODUCTS: ProductItem[] = [
       en: "Enterprise Offer 2026",
       de: "Enterprise Offer 2026"
     },
-    priceEur: 150000,
-    priceUsd: 160000,
-    period: "year",
+    priceUsd: 1000000,
+    period: "one-time",
     tagline: {
       pl: "Autonomiczny agent regulacyjny: EU AI Act, GDPR, HIPAA, ISO 27001, SOC 2 Ready.",
       en: "Autonomous AI agent for regulatory obligations: EU AI Act, GDPR, HIPAA, ISO 27001, SOC 2 Ready.",
@@ -111,39 +110,6 @@ export const PRODUCTS: ProductItem[] = [
       { pl: "Orkiestracja: Celery / Redis + Evidence Locker + Human-in-the-loop", en: "Orchestration: Celery / Redis + Evidence Locker + Human-in-the-loop approvals", de: "Orchestrierung: Celery / Redis + Evidence Locker + Freigabeschleife" },
       { pl: "Wdrożenie: AWS / Azure / GCP lub On-Premise dla banków i fintechów z umową DPA", en: "Hosting: AWS / Azure / GCP or On-Premises for banking with custom DPA", de: "Hosting: AWS / Azure / GCP oder On-Premise für Banken inkl. ADV" }
     ],
-    pricingTiers: [
-      {
-        id: "starter",
-        name: "Starter",
-        price: "€150,000 / year",
-        billing: { pl: "rocznie", en: "per year", de: "pro Jahr" },
-        description: {
-          pl: "1 framework regulacyjny (np. samo GDPR lub EU AI Act), do 5 000 monitorowanych zasobów, podstawowy kokpit.",
-          en: "1 regulatory framework (e.g. GDPR only), 5k assets, basic dashboard.",
-          de: "1 Regelwerk (z. B. nur DSGVO), 5.000 Assets, Basis-Dashboard."
-        },
-        highlights: [
-          { pl: "1 framework (np. GDPR lub AI Act)", en: "1 framework (e.g. GDPR)", de: "1 Regelwerk (z. B. DSGVO)" },
-          { pl: "Do 5 000 zasobów IT", en: "5k assets covered", de: "Bis zu 5.000 Assets" },
-          { pl: "Podstawowy kokpit analityczny", en: "Basic dashboard", de: "Basis-Dashboard" }
-        ]
-      },
-      {
-        id: "growth",
-        name: "Growth",
-        price: "€350,000 / year",
-        billing: { pl: "rocznie", en: "per year", de: "pro Jahr" },
-        description: {
-          pl: "3 frameworki (GDPR + EU AI Act + NIS2 / ISO 27001), 25 000 zasobów, integracje Jira/Slack, SLA 24h.",
-          en: "3 regulatory frameworks, 25k assets, Jira/Slack integrations, 24h SLA.",
-          de: "3 Regelwerke, 25.000 Assets, Jira/Slack-Integrationen, 24h SLA."
-        },
-        highlights: [
-          { pl: "3 frameworki regulacyjne", en: "3 frameworks", de: "3 Regelwerke" },
-          { pl: "Do 25 000 zasobów IT", en: "25k assets covered", de: "Bis zu 25.000 Assets" },
-          { pl: "Integracje Jira + Slack + alerty", en: "Jira / Slack integrations", de: "Jira / Slack-Integrationen" },
-          { pl: "Gwarantowane SLA 24h", en: "24h SLA response", de: "24h SLA-Reaktionszeit" }
-        ]
       },
       {
         id: "enterprise-perpetual",
@@ -151,9 +117,9 @@ export const PRODUCTS: ProductItem[] = [
         price: "$1,000,000",
         billing: { pl: "jednorazowo (wieczysta licencja)", en: "one-time (perpetual)", de: "einmalig (unbefristet)" },
         description: {
-          pl: "Pełny kod źródłowy + przeniesienie praw IP + pełna dokumentacja techniczna + 2h dedykowanego szkolenia zespołu IT + 30 dni wdrożenia i wsparcia + wieczysta licencja komercyjna. Opcjonalne wsparcie/aktualizacje: $150k/rok.",
-          en: "Full source code + full IP transfer + documentation + 2h IT team training + 30-day post-deployment support + perpetual commercial licence. Optional $150k/year updates/support.",
-          de: "Vollständiger Quellcode + IP-Übertragung + Dokumentation + 2h Team-Schulung + 30 Tage Bereitstellungssupport + unbefristete Lizenz. Optional $150k/Jahr Support."
+          pl: "Pełny kod źródłowy + przeniesienie praw IP + pełna dokumentacja techniczna + 2h dedykowanego szkolenia zespołu IT + 30 dni wdrożenia i wsparcia + wieczysta licencja komercyjna. Cena wywoławcza $1,000,000 (minimum $850,000).",
+          en: "Full source code + full IP transfer + documentation + 2h IT team training + 30-day post-deployment support + perpetual commercial licence. Asking price $1,000,000 (floor $850,000).",
+          de: "Vollständiger Quellcode + IP-Übertragung + Dokumentation + 2h Team-Schulung + 30 Tage Bereitstellungssupport + unbefristete Lizenz. OptionVerkaufspreis $1,000,000 (Minimum $850,000).."
         },
         highlights: [
           { pl: "Kompletny kod źródłowy na własność (Full IP)", en: "Full source code + IP ownership", de: "Kompletter Quellcode + IP-Eigentum" },
@@ -163,23 +129,6 @@ export const PRODUCTS: ProductItem[] = [
         ]
       },
       {
-        id: "enterprise-saas",
-        name: "Enterprise SaaS",
-        price: "$500,000 / year",
-        billing: { pl: "rocznie", en: "per year", de: "pro Jahr" },
-        description: {
-          pl: "Wszystkie frameworki (AI Act, GDPR, HIPAA, ISO 27001, SOC 2), nielimitowane zasoby, opcja wdrożenia on-premise, dedykowana umowa DPA, gwarantowane SLA 4h, kryptograficzny evidence locker, human-in-the-loop.",
-          en: "All frameworks, unlimited assets, on-prem option, custom DPA, 4h SLA, immutable evidence locker, human-in-the-loop approvals.",
-          de: "Alle Regelwerke, unbegrenzte Assets, On-Premise-Option, DPA/ADV-Vertrag, 4h SLA, Evidence Locker, Freigabeschleife."
-        },
-        highlights: [
-          { pl: "Wszystkie frameworki bez limitu zasobów", en: "All frameworks, unlimited assets", de: "Alle Regelwerke, unbegrenzte Assets" },
-          { pl: "Rygorystyczne SLA 4h dla banków i enterprise", en: "Rigorous 4h SLA", de: "Strenges 4h Enterprise-SLA" },
-          { pl: "Evidence locker z niezmiennym audytem WORM", en: "Cryptographic evidence locker", de: "Kryptografischer Evidence Locker" },
-          { pl: "Dedykowana umowa powierzenia danych (DPA)", en: "Dedicated corporate DPA", de: "Dedizierter ADV/DPA-Vertrag" }
-        ]
-      }
-    ],
     architectureSpecs: [
       { layer: "Frontend", tech: "React PWA + RBAC UI", detail: "Added roles: CISO/DPO/Auditor/Dev, ABAC policies" },
       { layer: "Backend", tech: "FastAPI + Multi-tenant", detail: "Tenant isolation, per-client DB schema, zero cross-leak" },
@@ -293,8 +242,6 @@ export const PRODUCTS: ProductItem[] = [
       en: "Business OS",
       de: "Business OS"
     },
-    priceEur: 290,
-    priceUsd: 315,
     period: "one-time",
     tagline: {
       pl: "Szybki CRM nowej generacji z autonomicznymi pipeline'ami sprzedaży.",
