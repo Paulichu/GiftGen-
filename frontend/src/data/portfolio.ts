@@ -119,7 +119,7 @@ export const PRODUCTS: ProductItem[] = [
         description: {
           pl: "Pełny kod źródłowy + przeniesienie praw IP + pełna dokumentacja techniczna + 2h dedykowanego szkolenia zespołu IT + 30 dni wdrożenia i wsparcia + wieczysta licencja komercyjna. Cena wywoławcza $1,000,000 (minimum $850,000).",
           en: "Full source code + full IP transfer + documentation + 2h IT team training + 30-day post-deployment support + perpetual commercial licence. Asking price $1,000,000 (floor $850,000).",
-          de: "Vollständiger Quellcode + IP-Übertragung + Dokumentation + 2h Team-Schulung + 30 Tage Bereitstellungssupport + unbefristete Lizenz. OptionVerkaufspreis $1,000,000 (Minimum $850,000).."
+          de: "Vollständiger Quellcode + IP-Übertragung + Dokumentation + 2h Team-Schulung + 30 Tage Bereitstellungssupport + unbefristete Lizenz. Verkaufspreis $1,000,000 (Minimum $850,000)."
         },
         highlights: [
           { pl: "Kompletny kod źródłowy na własność (Full IP)", en: "Full source code + IP ownership", de: "Kompletter Quellcode + IP-Eigentum" },
