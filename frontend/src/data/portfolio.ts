@@ -110,7 +110,7 @@ export const PRODUCTS: ProductItem[] = [
       { pl: "Orkiestracja: Celery / Redis + Evidence Locker + Human-in-the-loop", en: "Orchestration: Celery / Redis + Evidence Locker + Human-in-the-loop approvals", de: "Orchestrierung: Celery / Redis + Evidence Locker + Freigabeschleife" },
       { pl: "Wdrożenie: AWS / Azure / GCP lub On-Premise dla banków i fintechów z umową DPA", en: "Hosting: AWS / Azure / GCP or On-Premises for banking with custom DPA", de: "Hosting: AWS / Azure / GCP oder On-Premise für Banken inkl. ADV" }
     ],
-      },
+    pricingiers: [
       {
         id: "enterprise-perpetual",
         name: "Enterprise Perpetual (IP Transfer)",
@@ -127,8 +127,8 @@ export const PRODUCTS: ProductItem[] = [
           { pl: "2h sesja szkoleniowa online dla zespołu IT", en: "2h online IT training session", de: "2h Online-Schulung für das IT-Team" },
           { pl: "Możliwość 100% self-host on-premise", en: "100% self-hosted on-premise capable", de: "100% On-Premise Self-Hosting fähig" }
         ]
-      },
-      {
+      }
+    ],
     architectureSpecs: [
       { layer: "Frontend", tech: "React PWA + RBAC UI", detail: "Added roles: CISO/DPO/Auditor/Dev, ABAC policies" },
       { layer: "Backend", tech: "FastAPI + Multi-tenant", detail: "Tenant isolation, per-client DB schema, zero cross-leak" },
