@@ -40,7 +40,7 @@ import {
 } from "@/data/portfolio";
 
 export default function ShowroomPage() {
-  const [lang, setLang] = useState<Language>("pl");
+  const [lang, setLang] = useState<Language>("de");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [purchaseProduct, setPurchaseProduct] = useState<ProductItem | null>(null);
@@ -291,7 +291,7 @@ export default function ShowroomPage() {
               Flagowy Produkt 2026 • Standalone
             </span>
             <div className="text-xs text-zinc-400 font-mono">
-              Enterprise Offer 2026 — $1M Perpetual / $500k SaaS / AI Act / GDPR / HIPAA / ISO27001
+              Enterprise Offer 2026 — $1M Perpetual / AI Act / GDPR / HIPAA / ISO27001
             </div>
           </div>
 
@@ -445,8 +445,8 @@ export default function ShowroomPage() {
 
                   <div className="my-5 p-3 rounded-2xl bg-black/40 border border-white/[0.05] flex items-baseline justify-between">
                     <div>
-                      <span className="text-2xl sm:text-3xl font-extrabold text-white">€{p.priceEur.toLocaleString()}</span>
-                      <span className="text-xs text-zinc-400 ml-1.5 font-mono">(${p.priceUsd.toLocaleString()})</span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-white">{p.priceEur !== undefined ? `€${p.priceEur.toLocaleString()}` : p.priceUsd !== undefined ? `$${p.priceUsd.toLocaleString()}` : lang === "pl" ? "Cena na zapytanie" : lang === "de" ? "Preis auf Anfrage" : "Price on request"}</span>span></span>
+                      <span className="text-xs text-zinc-400 ml-1.5 font-mono">{p.priceEur !== undefined && p.priceUsd !== undefined ? `(${p.priceUsd.toLocaleString()})` : ""}</span>span></span>
                     </div>
                     <span className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -707,13 +707,10 @@ export default function ShowroomPage() {
                     className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-teal-400"
                   >
                     <option value="compliance-twin-perpetual">Compliance Twin 2.0 — Enterprise Perpetual ($1,000,000)</option>
-                    <option value="compliance-twin-saas">Compliance Twin 2.0 — Enterprise SaaS ($500,000/rok)</option>
-                    <option value="compliance-twin-growth">Compliance Twin 2.0 — Growth (€350,000/rok)</option>
-                    <option value="compliance-twin-starter">Compliance Twin 2.0 — Starter (€150,000/rok)</option>
                     <option value="neuro-soma">INCANTO NEURO-SOMA OS (€490)</option>
                     <option value="sovereign-terminal">Sovereign Intel Terminal (€990)</option>
                     <option value="makler-app">AI Immobilien Makler App (€149/miesiąc)</option>
-                    <option value="quantum-crm">Quantum CRM & Automation Hub (€290)</option>
+                    <option value="quantum-crm">Quantum CRM & Automation Hub (Price on request)</option>
                   </select>
                 </div>
 
@@ -918,7 +915,7 @@ export default function ShowroomPage() {
               <div>
                 <p className="text-xs text-zinc-400">{lang === "pl" ? "Cena katalogowa" : "Catalog Price"}</p>
                 <p className="text-3xl font-extrabold text-teal-300 mt-0.5">
-                  {selectedTier ? selectedTier.price : `€${purchaseProduct.priceEur.toLocaleString()}`}
+                  {selectedTier ? selectedTier.price : purchaseProduct.priceEur !== undefined ? `€${purchaseProduct.priceEur.toLocaleString()} ($${purchaseProduct.priceUsd!.toLocaleString()})` : purchaseProduct.priceUsd !== undefined ? `$${purchaseProduct.priceUsd.toLocaleString()}` : lang === "pl" ? "Cena na zapytanie" : lang === "de" ? "Preis auf Anfrage" : "Price on request"}
                 </p>
               </div>
               <span className="text-xs font-mono text-emerald-400 font-semibold">B2B Direct Dispatch</span>
