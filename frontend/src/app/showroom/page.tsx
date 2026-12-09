@@ -445,8 +445,8 @@ export default function ShowroomPage() {
 
                   <div className="my-5 p-3 rounded-2xl bg-black/40 border border-white/[0.05] flex items-baseline justify-between">
                     <div>
-                      <span className="text-2xl sm:text-3xl font-extrabold text-white">{p.priceEur !== undefined ? `€${p.priceEur.toLocaleString()}` : p.priceUsd !== undefined ? `$${p.priceUsd.toLocaleString()}` : lang === "pl" ? "Cena na zapytanie" : lang === "de" ? "Preis auf Anfrage" : "Price on request"}</span>span></span>
-                      <span className="text-xs text-zinc-400 ml-1.5 font-mono">{p.priceEur !== undefined && p.priceUsd !== undefined ? `(${p.priceUsd.toLocaleString()})` : ""}</span>span></span>
+                      <span className="text-2xl sm:text-3xl font-extrabold text-white">{p.priceEur !== undefined ? `€${p.priceEur.toLocaleString()}` : p.priceUsd !== undefined ? `$${p.priceUsd.toLocaleString()}` : lang === "pl" ? "Cena na zapytanie" : lang === "de" ? "Preis auf Anfrage" : "Price on request"}</span>
+                      <span className="text-xs text-zinc-400 ml-1.5 font-mono">{p.priceEur !== undefined && p.priceUsd !== undefined ? `(${p.priceUsd.toLocaleString()})` : ""}</span>
                     </div>
                     <span className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
