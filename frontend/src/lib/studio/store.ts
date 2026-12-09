@@ -1,3 +1,4 @@
+import { sql } from "@vercel/postgres";
 import { randomUUID } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -7,6 +8,9 @@ export interface Database {
   jobs: Job[];
   listings: Listing[];
 }
+
+const USE_POSTGRES = Boolean(process.env.POSTGRES_URL);
+const WORKSPACE_ID = 1;
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DATA_DIR, "studio.json");
@@ -23,10 +27,54 @@ function stripLegacyFields(job: LegacyJob): Job {
   return clean;
 }
 
-/**
- * Moves an unreadable state file aside so the data is not lost and the next load
- * starts from a clean workspace instead of failing every request.
- */
+function parseWorkspace(value: unknown): Database {
+  const workspace = value as { jobs?: unknown; listings?: unknown } | null;
+  const jobs = workspace?.jobs;
+  if (!Array.isArray(jobs)) {
+    console.error("studio workspace is not a studio workspace; starting from an empty workspace.");
+    return emptyDb();
+  }
+  const listings = Array.isArray(workspace?.listings) ? (workspace.listings as Listing[]) : [];
+  return { jobs: (jobs as LegacyJob[]).map(stripLegacyFields), listings };
+}
+
+let tableEnsured: Promise<void> | null = null;
+
+function ensureTable(): Promise<void> {
+  if (!tableEnsured) {
+    tableEnsured = sql`
+      CREATE TABLE IF NOT EXISTS studio_workspace (
+        id integer PRIMARY KEY,
+        data jsonb NOT NULL,
+        updated_at timestamptz NOT NULL DEFAULT now()
+      )
+    `.then(
+      () => undefined,
+      (error: unknown) => {
+        tableEnsured = null;
+        throw error;
+      }
+    );
+  }
+  return tableEnsured;
+}
+
+async function loadPostgresDb(): Promise<Database> {
+  await ensureTable();
+  const { rows } = await sql`SELECT data FROM studio_workspace WHERE id = ${WORKSPACE_ID}`;
+  if (rows.length === 0) return emptyDb();
+  return parseWorkspace(rows[0].data);
+}
+
+async function savePostgresDb(db: Database): Promise<void> {
+  await ensureTable();
+  await sql`
+    INSERT INTO studio_workspace (id, data, updated_at)
+    VALUES (${WORKSPACE_ID}, ${JSON.stringify(db)}::jsonb, now())
+    ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()
+  `;
+}
+
 async function quarantine(reason: string): Promise<void> {
   const target = `${DB_FILE}.corrupt-${new Date().toISOString().replace(/[:.]/g, "-")}.bak`;
   try {
@@ -37,7 +85,7 @@ async function quarantine(reason: string): Promise<void> {
   }
 }
 
-async function loadDb(): Promise<Database> {
+async function loadFileDb(): Promise<Database> {
   let raw: string;
   try {
     raw = await fs.readFile(DB_FILE, "utf8");
@@ -45,7 +93,6 @@ async function loadDb(): Promise<Database> {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return emptyDb();
     throw error;
   }
-
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
@@ -53,27 +100,28 @@ async function loadDb(): Promise<Database> {
     await quarantine("not valid JSON");
     return emptyDb();
   }
-
   const workspace = parsed as { jobs?: unknown; listings?: unknown } | null;
-  const jobs = workspace?.jobs;
-  if (!Array.isArray(jobs)) {
+  if (!Array.isArray(workspace?.jobs)) {
     await quarantine("not a studio workspace");
     return emptyDb();
   }
-
-  // Workspaces written before the studio became unlimited may still carry a
-  // credits ledger (top-level `credits` plus per-job `creditsUsed`). Both are
-  // dropped here, so they neither leak through the API nor come back on save.
-  // Listings arrived later, so older workspaces simply start with none.
-  const listings = Array.isArray(workspace?.listings) ? (workspace.listings as Listing[]) : [];
-  return { jobs: (jobs as LegacyJob[]).map(stripLegacyFields), listings };
+  return parseWorkspace(parsed);
 }
 
-async function saveDb(db: Database): Promise<void> {
+async function saveFileDb(db: Database): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   const temp = `${DB_FILE}.${process.pid}.tmp`;
   await fs.writeFile(temp, JSON.stringify(db, null, 2), "utf8");
   await fs.rename(temp, DB_FILE);
+}
+
+async function loadDb(): Promise<Database> {
+  return USE_POSTGRES ? loadPostgresDb() : loadFileDb();
+}
+
+async function saveDb(db: Database): Promise<void> {
+  if (USE_POSTGRES) await savePostgresDb(db);
+  else await saveFileDb(db);
 }
 
 let writeChain: Promise<unknown> = Promise.resolve();
