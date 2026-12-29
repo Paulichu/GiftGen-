@@ -24,7 +24,6 @@ python3 scanner.py https://example.com --json
 ## Offer
 - Enterprise Perpetual / IP Transfer: $1,000,000 one time, full source code,
   documentation, 30 days support, 2h training, self-host on-premise option.
-- SaaS: $500,000 / year.
 - Standalone, not bundled. 0 clients today; the 75% audit-cost figure is an
   unmeasured thesis, not a measured result.
 
