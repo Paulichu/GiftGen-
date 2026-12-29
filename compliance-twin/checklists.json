@@ -1,0 +1,8 @@
+{
+  "GDPR": ["Records of processing (Art. 30)", "DPO appointed if required", "Data processing agreements", "Breach notification process 72h", "Data subject rights process", "Privacy by design/default"],
+  "EU AI Act": ["AI systems inventory + risk class", "Prohibited practices check", "High-risk obligations mapped", "Transparency notices for AI interaction", "Human oversight defined", "Logging and traceability"],
+  "ISO 27001": ["ISMS scope defined", "Risk assessment done", "Statement of Applicability", "Access control policy", "Incident management", "Internal audit"],
+  "SOC 2": ["Security criteria mapped", "Change management", "Vendor management", "Monitoring and alerting", "Backup and recovery tested"],
+  "HIPAA": ["PHI inventory", "Safeguards administrative/technical/physical", "Business associate agreements", "Breach notification process"],
+  "PCI DSS": ["Cardholder data scope minimized", "Network segmentation", "Strong access control + MFA", "Vulnerability scanning", "Logging and monitoring"]
+}
