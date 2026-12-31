@@ -1,5 +1,9 @@
 # Emergent Studio
 
+## Project status and scope
+
+This project is a self-hosted, open-source-style app-building interface. Its current generation flow is deterministic/rule-based rather than powered by an integrated AI model. Generated applications are client-side SPAs and use local browser storage where documented; do not describe it as equivalent to a hosted AI coding agent without qualification.
+
 A self-hosted, open-source take on the [app.emergent.sh](https://app.emergent.sh) workflow — with one rule: the apps it generates actually run.
 
 Describe an app in plain language. The studio derives a data model, writes a self-contained HTML/CSS/JS app, serves it in a live preview, keeps a real version history, and publishes it at a working URL.
